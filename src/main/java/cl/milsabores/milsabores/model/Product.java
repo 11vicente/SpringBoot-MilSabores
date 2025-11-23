@@ -42,10 +42,8 @@ public class Product {
     // stock opcional
     private Integer stock;
 
-    // Relación inversa (no necesaria para la mayoría de consultas)
-    @OneToMany(mappedBy = "product", cascade = CascadeType.ALL)
-    @ToString.Exclude
-    @EqualsAndHashCode.Exclude
-    @Builder.Default
-    private List<OrderItem> orderItems = new ArrayList<>();
+    private boolean offer;
+    
+    private String category;
+
 }

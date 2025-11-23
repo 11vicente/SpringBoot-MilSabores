@@ -13,12 +13,7 @@ import java.io.Serializable;
 @Builder
 public class CreateOrderRequestDTO implements Serializable {
 
-    @NotEmpty(message = "La orden debe contener al menos un item")
     private List<OrderItemDTO> items;
-
-    @NotNull
     private BigDecimal total;
-
-    // dirección / nota / teléfono
     private String note;
 }

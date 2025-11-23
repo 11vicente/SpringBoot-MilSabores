@@ -23,8 +23,5 @@ public class UserCreateDTO implements Serializable {
     @Size(min = 6, message = "La contraseña debe tener al menos 6 caracteres")
     private String password;
 
-    private Integer edad;
-    private String telefono;
-    private String region;
-    private String comuna;
+    
 }

@@ -11,9 +11,5 @@ public class UserDTO implements Serializable {
     private Long id;
     private String nombre;
     private String email;
-    private Integer edad;
-    private String telefono;
-    private String region;
-    private String comuna;
-    private boolean isAdmin;
+    private boolean IsAdmin;
 }

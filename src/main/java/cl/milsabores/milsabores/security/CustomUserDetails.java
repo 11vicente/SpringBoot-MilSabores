@@ -13,14 +13,14 @@ public class CustomUserDetails implements UserDetails {
     private final String email;
     private final String password;
     private final String nombre;
-    private final boolean isAdmin;
+    private final boolean IsAdmin;
 
     public CustomUserDetails(User user) {
         this.id = user.getId();
         this.email = user.getEmail();
         this.password = user.getPassword();
         this.nombre = user.getNombre();
-        this.isAdmin = user.isAdmin();
+        this.IsAdmin = user.getIsAdmin();
     }
 
     @Override

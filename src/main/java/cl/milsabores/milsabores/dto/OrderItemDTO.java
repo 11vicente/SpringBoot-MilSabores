@@ -13,14 +13,7 @@ import java.io.Serializable;
 public class OrderItemDTO implements Serializable {
 
     private Long productId;
-
-    @NotNull
     private String name;
-
-    @NotNull
-    @Min(1)
     private Integer qty;
-
-    @NotNull
     private BigDecimal price;
 }

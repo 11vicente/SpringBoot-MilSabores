@@ -48,11 +48,7 @@ public class AuthController {
                 .nombre(dto.getNombre())
                 .email(dto.getEmail())
                 .password(passwordEncoder.encode(dto.getPassword()))
-                .edad(dto.getEdad())
-                .telefono(dto.getTelefono())
-                .region(dto.getRegion())
-                .comuna(dto.getComuna())
-                .isAdmin(false)
+                .IsAdmin(false)
                 .build();
 
         User saved = userRepository.save(u);
@@ -62,11 +58,8 @@ public class AuthController {
                 .id(saved.getId())
                 .nombre(saved.getNombre())
                 .email(saved.getEmail())
-                .edad(saved.getEdad())
-                .telefono(saved.getTelefono())
-                .region(saved.getRegion())
-                .comuna(saved.getComuna())
-                .isAdmin(saved.isAdmin())
+                
+                .IsAdmin(saved.getIsAdmin())
                 .build();
 
         AuthResponseDTO resp = new AuthResponseDTO(token, "Bearer", userDto);
@@ -86,7 +79,7 @@ public class AuthController {
                     .id(principal.getId())
                     .nombre(principal.getNombre())
                     .email(principal.getEmail())
-                    .isAdmin(principal.isAdmin())
+                    .IsAdmin(principal.isIsAdmin())
                     .build();
             return ResponseEntity.ok(new AuthResponseDTO(token, "Bearer", userDto));
         } catch (BadCredentialsException ex) {

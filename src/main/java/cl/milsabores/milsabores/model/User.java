@@ -1,9 +1,6 @@
 package cl.milsabores.milsabores.model;
 
 import lombok.*;
-import jakarta.persistence.Entity;
-import jakarta.persistence.Index;
-import jakarta.persistence.Table;
 import jakarta.persistence.*;
 import java.util.ArrayList;
 import java.util.List;
@@ -40,20 +37,13 @@ public class User {
     @NotBlank
     @Column(nullable = false)
     private String password;
-
-    private Integer edad;
-
-    private String telefono;
-
-    private String region;
-
-    private String comuna;
-
     @Column(nullable = false)
-    private boolean isAdmin = false;
+    private Boolean IsAdmin = false;
 
     // Relación con órdenes (boletas)
     @OneToMany(mappedBy = "user", cascade = CascadeType.ALL, orphanRemoval = true)
     @Builder.Default
     private List<OrderEntity> orders = new ArrayList<>();
+    public Boolean getIsAdmin() { return IsAdmin; }
+    public void setIsAdmin(Boolean isAdmin) { this.IsAdmin = isAdmin; }
 }
