@@ -9,4 +9,6 @@ public interface OrderService {
     OrderEntity getById(Long id);
     List<OrderEntity> getByUserId(Long userId);
     OrderEntity updateStatus(Long id, String status);
+
+    List<OrderEntity> getOrdersWithPermission(Long userId, String email);
 }
