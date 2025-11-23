@@ -6,6 +6,13 @@ import cl.milsabores.milsabores.model.User;
 import cl.milsabores.milsabores.repository.UserRepository;
 import cl.milsabores.milsabores.security.CustomUserDetails;
 import cl.milsabores.milsabores.security.JwtTokenProvider;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.media.Content;
+import io.swagger.v3.oas.annotations.media.ExampleObject;
+import io.swagger.v3.oas.annotations.media.Schema;
+import io.swagger.v3.oas.annotations.responses.ApiResponses;
+import io.swagger.v3.oas.annotations.tags.Tag;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.authentication.*;
@@ -20,6 +27,7 @@ import jakarta.validation.Valid;
 @RestController
 @RequestMapping("/api/auth")
 @Validated
+@Tag(name = "Autenticación", description = "Registro e inicio de sesión de usuarios")
 public class AuthController {
 
     private final AuthenticationManager authenticationManager;
@@ -37,7 +45,30 @@ public class AuthController {
         this.passwordEncoder = passwordEncoder;
         this.tokenProvider = tokenProvider;
     }
-
+    @Operation(
+        summary = "Registrar nuevo usuario",
+        description = "Crea un usuario nuevo en la base de datos y retorna un token JWT"
+    )
+    @ApiResponses({
+        @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "200", description = "Registro exitoso",
+            content = @Content(mediaType = "application/json",
+                schema = @Schema(implementation = AuthResponseDTO.class),
+                examples = @ExampleObject(value = """
+                {
+                  "accessToken": "eyJhbGciOiJIUzI1NiJ9...",
+                  "tokenType": "Bearer",
+                  "user": {
+                    "id": 10,
+                    "nombre": "Juan Pérez",
+                    "email": "juan@example.com",
+                    "isAdmin": false
+                  }
+                }
+                """)
+            )
+        ),
+        @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "400", description = "El email ya está en uso")
+    })
     @PostMapping("/register")
     public ResponseEntity<?> register(@Valid @RequestBody UserCreateDTO dto) {
         if (userRepository.existsByEmail(dto.getEmail())) {
@@ -48,11 +79,7 @@ public class AuthController {
                 .nombre(dto.getNombre())
                 .email(dto.getEmail())
                 .password(passwordEncoder.encode(dto.getPassword()))
-                .edad(dto.getEdad())
-                .telefono(dto.getTelefono())
-                .region(dto.getRegion())
-                .comuna(dto.getComuna())
-                .isAdmin(false)
+                .IsAdmin(false)
                 .build();
 
         User saved = userRepository.save(u);
@@ -62,17 +89,37 @@ public class AuthController {
                 .id(saved.getId())
                 .nombre(saved.getNombre())
                 .email(saved.getEmail())
-                .edad(saved.getEdad())
-                .telefono(saved.getTelefono())
-                .region(saved.getRegion())
-                .comuna(saved.getComuna())
-                .isAdmin(saved.isAdmin())
+                
+                .isAdmin(saved.getIsAdmin())
                 .build();
 
         AuthResponseDTO resp = new AuthResponseDTO(token, "Bearer", userDto);
         return ResponseEntity.ok(resp);
     }
-
+    @Operation(
+        summary = "Registrar nuevo usuario",
+        description = "Crea un usuario nuevo en la base de datos y retorna un token JWT"
+    )
+    @ApiResponses({
+        @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "200", description = "Registro exitoso",
+            content = @Content(mediaType = "application/json",
+                schema = @Schema(implementation = AuthResponseDTO.class),
+                examples = @ExampleObject(value = """
+                {
+                  "accessToken": "eyJhbGciOiJIUzI1NiJ9...",
+                  "tokenType": "Bearer",
+                  "user": {
+                    "id": 10,
+                    "nombre": "Juan Pérez",
+                    "email": "juan@example.com",
+                    "isAdmin": false
+                  }
+                }
+                """)
+            )
+        ),
+        @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "400", description = "El email ya está en uso")
+    })
     @PostMapping("/login")
     public ResponseEntity<?> login(@Valid @RequestBody AuthRequestDTO request) {
         try {

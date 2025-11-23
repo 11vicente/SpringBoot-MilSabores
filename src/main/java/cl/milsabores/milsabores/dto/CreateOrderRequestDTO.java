@@ -5,20 +5,20 @@ import jakarta.validation.constraints.NotEmpty;
 import jakarta.validation.constraints.NotNull;
 import java.math.BigDecimal;
 import java.util.List;
+
+import io.swagger.v3.oas.annotations.media.Schema;
+
 import java.io.Serializable;
+@Schema(description = "Solicitud para crear una nueva orden")
 
 @Data
 @NoArgsConstructor
 @AllArgsConstructor
 @Builder
 public class CreateOrderRequestDTO implements Serializable {
-
-    @NotEmpty(message = "La orden debe contener al menos un item")
+    @Schema(description = "Elementos que el usuario quiere comprar")
     private List<OrderItemDTO> items;
-
-    @NotNull
     private BigDecimal total;
-
-    // dirección / nota / teléfono
+    @Schema(example = "Favor dejar en conserjería", description = "Nota especial del cliente")
     private String note;
 }

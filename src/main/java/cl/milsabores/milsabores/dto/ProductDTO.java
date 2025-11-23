@@ -9,10 +9,13 @@ import java.io.Serializable;
 @AllArgsConstructor
 @Builder
 public class ProductDTO implements Serializable {
+    
     private Long id;
     private String title;
     private String description;
     private String img;
     private BigDecimal price;
     private Integer stock;
+    private boolean offer;
+    private String category;
 }

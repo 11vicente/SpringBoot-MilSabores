@@ -4,11 +4,14 @@ import cl.milsabores.milsabores.model.User;
 import lombok.Getter;
 import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.userdetails.UserDetails;
+import org.springframework.security.core.authority.SimpleGrantedAuthority;
 
 import java.util.Collection;
+import java.util.List;
 
 @Getter
 public class CustomUserDetails implements UserDetails {
+
     private final Long id;
     private final String email;
     private final String password;
@@ -20,17 +23,17 @@ public class CustomUserDetails implements UserDetails {
         this.email = user.getEmail();
         this.password = user.getPassword();
         this.nombre = user.getNombre();
-        this.isAdmin = user.isAdmin();
+        this.isAdmin = user.getIsAdmin();
     }
 
     @Override
     public Collection<? extends GrantedAuthority> getAuthorities() {
-        // Puedes mapear roles aquí si implementas Role/Authority.
-        return java.util.Collections.emptyList();
+        if (isAdmin) {
+            return List.of(new SimpleGrantedAuthority("ROLE_ADMIN"));
+        } else {
+            return List.of(new SimpleGrantedAuthority("ROLE_USER"));
+        }
     }
-
-    @Override
-    public String getPassword() { return password; }
 
     @Override
     public String getUsername() { return email; }
